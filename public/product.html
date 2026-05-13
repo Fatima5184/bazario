@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — Bazario</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main>
+    <div id="product-root"></div>
+
+    <div style="background:var(--white);border-radius:4px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);padding:24px;margin-top:20px">
+      <div class="section-title">
+        Customer Reviews
+        <button onclick="showReviewForm()"
+          style="background:var(--primary);color:#fff;border:none;padding:8px 16px;
+          border-radius:4px;cursor:pointer;font-family:inherit;font-size:0.82rem;font-weight:600">
+          Write a Review
+        </button>
+      </div>
+
+      <div id="review-form" style="display:none;background:#f5f5f5;
+        padding:20px;border-radius:4px;margin-bottom:20px">
+        <label>Your Rating
+          <select id="rev-rating">
+            <option value="5">★★★★★ Excellent</option>
+            <option value="4">★★★★☆ Good</option>
+            <option value="3">★★★☆☆ Average</option>
+            <option value="2">★★☆☆☆ Poor</option>
+            <option value="1">★☆☆☆☆ Terrible</option>
+          </select>
+        </label>
+        <label>Your Review
+          <textarea id="rev-comment" rows="3"
+            placeholder="Share your experience with this product..."></textarea>
+        </label>
+        <button onclick="submitReview()"
+          style="background:var(--primary);color:#fff;border:none;padding:10px 24px;
+          border-radius:4px;cursor:pointer;font-family:inherit;font-weight:600">
+          Submit Review
+        </button>
+      </div>
+
+      <div id="reviews-list"></div>
+    </div>
+
+    <div style="margin-top:24px">
+      <div class="section-title">Similar Products</div>
+      <div class="product-grid" id="similar"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/util.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

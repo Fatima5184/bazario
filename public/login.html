@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Bazario</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:var(--bg)">
+  <div id="nav-root"></div>
+  <main style="display:flex;justify-content:center;padding:40px 16px">
+    <div style="width:100%;max-width:800px;display:grid;
+      grid-template-columns:1fr 1fr;gap:0;border-radius:4px;
+      overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.15)">
+
+      <!-- Left panel -->
+      <div style="background:var(--primary);padding:40px;
+        display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:2rem;font-weight:800;color:#fff;margin-bottom:8px">
+          Baz<span style="color:var(--accent)">ario</span>
+        </div>
+        <p style="color:rgba(255,255,255,0.85);font-size:0.95rem;
+          line-height:1.7;margin-bottom:24px">
+          India's favourite online store. Millions of products at unbeatable prices.
+        </p>
+        <div style="color:rgba(255,255,255,0.7);font-size:0.85rem">
+          ✓ Secure payments<br>
+          ✓ Easy returns<br>
+          ✓ Fast delivery
+        </div>
+      </div>
+
+      <!-- Right panel -->
+      <div style="background:#fff;padding:40px">
+        <div style="display:flex;gap:0;margin-bottom:28px;
+          border:1px solid var(--border);border-radius:4px;overflow:hidden">
+          <button id="tab-login" onclick="showTab('login')"
+            style="flex:1;padding:10px;border:none;cursor:pointer;
+            font-family:inherit;font-weight:600;font-size:0.9rem;
+            background:var(--primary);color:#fff">Login</button>
+          <button id="tab-reg" onclick="showTab('register')"
+            style="flex:1;padding:10px;border:none;cursor:pointer;
+            font-family:inherit;font-weight:600;font-size:0.9rem;
+            background:#fff;color:var(--muted)">Register</button>
+        </div>
+
+        <!-- Login form -->
+        <div id="login-form">
+          <label>Email<input type="email" id="l-email" placeholder="your@email.com"></label>
+          <label>Password<input type="password" id="l-pass" placeholder="••••••••"></label>
+          <button class="btn-primary" onclick="doLogin()">Login →</button>
+          <p id="login-msg" style="margin-top:10px;font-size:0.85rem;color:var(--secondary)"></p>
+          <p style="margin-top:16px;font-size:0.82rem;color:var(--muted);text-align:center">
+            New to Bazario?
+            <a onclick="showTab('register')"
+              style="color:var(--primary);cursor:pointer;font-weight:600">
+              Create account
+            </a>
+          </p>
+        </div>
+
+        <!-- Register form -->
+        <div id="register-form" style="display:none">
+          <label>Full Name<input type="text" id="r-name" placeholder="Your full name"></label>
+          <label>Email<input type="email" id="r-email" placeholder="your@email.com"></label>
+          <label>Password<input type="password" id="r-pass" placeholder="Min 6 characters"></label>
+          <button class="btn-primary" onclick="doRegister()">Create Account →</button>
+          <p id="reg-msg" style="margin-top:10px;font-size:0.85rem;color:var(--secondary)"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/util.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

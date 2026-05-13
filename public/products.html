@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Bazario</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main>
+    <div class="shop-layout">
+
+      <!-- Filters sidebar -->
+      <aside class="filters">
+        <div class="filter-title">Filters</div>
+
+        <div class="filter-group">
+          <div class="filter-title" style="font-size:0.78rem">Category</div>
+          <label><input type="radio" name="cat" value="All" checked> All</label>
+          <label><input type="radio" name="cat" value="Electronics"> Electronics</label>
+          <label><input type="radio" name="cat" value="Fashion"> Fashion</label>
+          <label><input type="radio" name="cat" value="Home"> Home</label>
+          <label><input type="radio" name="cat" value="Books"> Books</label>
+          <label><input type="radio" name="cat" value="Sports"> Sports</label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title" style="font-size:0.78rem">Price Range</div>
+          <input type="range" id="price-range" min="0" max="5000" value="5000"
+            oninput="document.getElementById('price-val').textContent='₹'+this.value; applyFilters()">
+          <div style="font-size:0.82rem;color:var(--muted)">
+            Up to <span id="price-val">₹5000</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title" style="font-size:0.78rem">Sort By</div>
+          <select id="sort-select" onchange="applyFilters()"
+            style="width:100%;padding:8px;border:1px solid var(--border);border-radius:4px;font-family:inherit;font-size:0.85rem">
+            <option value="">Relevance</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+
+        <button onclick="resetFilters()"
+          style="width:100%;padding:8px;background:var(--bg);border:1px solid var(--border);
+          border-radius:4px;cursor:pointer;font-family:inherit;font-size:0.85rem">
+          Reset Filters
+        </button>
+      </aside>
+
+      <!-- Products area -->
+      <div>
+        <div class="section-title">
+          <span id="results-label">All Products</span>
+          <span id="results-count" style="font-size:0.82rem;color:var(--muted);font-weight:400"></span>
+        </div>
+        <div class="product-grid" id="products-grid"></div>
+        <div id="empty-state"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/util.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bazario — Your Everything Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Welcome to Bazario</h1>
+        <p>Millions of products. Unbeatable prices. Fast delivery.</p>
+        <button class="hero-btn" onclick="location.href='products.html'">Shop Now →</button>
+      </div>
+    </div>
+    <div class="section-title">
+      🔥 Trending Deals
+      <a href="products.html">View all →</a>
+    </div>
+    <div class="product-grid" id="trending"></div>
+    <div class="section-title">
+      ⭐ Top Rated
+      <a href="products.html?sort=rating">View all →</a>
+    </div>
+    <div class="product-grid" id="top-rated"></div>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="js/util.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
